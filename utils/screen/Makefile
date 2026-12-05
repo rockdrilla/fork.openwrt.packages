@@ -8,12 +8,12 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=screen
-PKG_VERSION:=5.0.1
+PKG_VERSION:=5.0.3
 PKG_RELEASE:=1
 
 PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION).tar.gz
 PKG_SOURCE_URL:=@GNU/screen
-PKG_HASH:=2dae36f4db379ffcd14b691596ba6ec18ac3a9e22bc47ac239789ab58409869d
+PKG_HASH:=941c98ffecdca4bff4bbd1cd6f08fbd18967353affc46521040a999dafbd39a2
 
 PKG_MAINTAINER:=Etienne CHAMPETIER <champetier.etienne@gmail.com>
 PKG_LICENSE:=GPL-3.0-or-later
@@ -40,6 +40,7 @@ define Package/screen/description
 endef
 
 CONFIGURE_ARGS += \
+	--disable-pam \
 	--enable-colors256 \
 	--disable-pam \
 	--with-sys-screenrc=/etc/screenrc \

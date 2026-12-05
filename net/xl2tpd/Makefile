@@ -40,6 +40,8 @@ It does implement both LAC and LNS role in a L2TP networking architecture. The
 main goal of this protocol is to tunnel PPP frame through an IP network.
 endef
 
+TARGET_CPPFLAGS += -Wno-error=incompatible-pointer-types
+
 ifneq (0,0)
   # debugging options from Makefile of xl2tpd package
   EXTRA_CFLAGS += \

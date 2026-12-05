@@ -8,12 +8,12 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=libnetfilter_cthelper
-PKG_VERSION:=1.0.0
-PKG_RELEASE:=2
+PKG_VERSION:=1.0.1
+PKG_RELEASE:=1
 
 PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION).tar.bz2
 PKG_SOURCE_URL:=https://netfilter.org/pub/libnetfilter_cthelper/
-PKG_HASH:=07618e71c4d9a6b6b3dc1986540486ee310a9838ba754926c7d14a17d8fccf3d
+PKG_HASH:=14073d5487233897355d3ff04ddc1c8d03cc5ba8d2356236aa88161a9f2dc912
 
 PKG_FIXUP:=autoreconf
 PKG_LICENSE:=GPL-2.0-or-later
@@ -34,7 +34,7 @@ endef
 
 define Package/libnetfilter-cthelper/description
  libnetfilter_cthelper is a userspace library providing a programming
- interface (API) to the in-kernel connection tracking helpers. 
+ interface (API) to the in-kernel connection tracking helpers.
  This library is currently used by conntrack-tools.
 endef
 

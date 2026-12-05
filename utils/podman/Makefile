@@ -1,19 +1,19 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=podman
-PKG_VERSION:=6.1.2
+PKG_VERSION:=6.2.1
 PKG_RELEASE:=1
 
 PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION).tar.gz
 PKG_SOURCE_URL:=https://github.com/podman-container-tools/podman/archive/v$(PKG_VERSION)
-PKG_HASH:=a4b2b10bd560cf9b4c50c282bd04bb74486ff6c78bebd51427f779fe985fc1bb
+PKG_HASH:=10a56f6a36c4f7ea19956d7298615a6ff1f46978fc36d31dfe31be14899d10fb
 
 PKG_LICENSE:=Apache-2.0
 PKG_LICENSE_FILES:=LICENSE
 PKG_MAINTAINER:=Oskari Rauta <oskari.rauta@gmail.com>
 PKG_CPE_ID:=cpe:/a:podman_project:podman
 
-PKG_BUILD_DEPENDS:=golang/host protobuf/host btrfs-progs
+PKG_BUILD_DEPENDS:=golang/host protobuf/host
 PKG_BUILD_PARALLEL:=1
 PKG_BUILD_FLAGS:=no-mips16
 PKG_INSTALL:=1
@@ -34,8 +34,8 @@ define Package/podman
   TITLE:=Podman
   URL:=https://podman.io
   DEPENDS:=$(GO_ARCH_DEPENDS) +conmon +libgpgme +libseccomp +nsenter \
-	+zoneinfo-simple +kmod-veth +passt +netavark +aardvark-dns \
-	+catatonit +crun +PODMAN_SELINUX_SUPPORT:libselinux
+	+zoneinfo-simple +kmod-veth +passt +slirp4netns +netavark +aardvark-dns \
+	+catatonit +crun +runc +PODMAN_SELINUX_SUPPORT:libselinux
 endef
 
 define Package/podman/description
@@ -60,7 +60,7 @@ define Package/podman/conffiles
 /etc/containers/networks/podman.json
 endef
 
-GO_PKG_TAGS:=seccomp exclude_graphdriver_devicemapper apparmor
+GO_PKG_TAGS:=seccomp exclude_graphdriver_devicemapper apparmor exclude_graphdriver_btrfs
 ifdef CONFIG_PODMAN_SELINUX_SUPPORT
   GO_PKG_TAGS+= selinux
 endif
